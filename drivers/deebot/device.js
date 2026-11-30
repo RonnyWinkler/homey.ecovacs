@@ -114,7 +114,7 @@ class VacuumDevice extends Device {
 		if (this._deviceDeleted) {
 			return;
 		}
-		
+
 		if (this._refreshTimer) {
 			this.homey.clearTimeout(this._refreshTimer);
 		}
@@ -127,9 +127,9 @@ class VacuumDevice extends Device {
 
 				await this.api.connect(
 					this.getStoreValue('email'),
-					ecovacsApi.getPasswordHash(
+					// ecovacsApi.getPasswordHash(
 						this.getStoreValue('password')
-					)
+					// )
 				);
 
 				// credentialsUpdated schedules the next normal refresh.
@@ -200,7 +200,8 @@ class VacuumDevice extends Device {
 			}
 			catch(error){
 				this.log('credentials not valid, connect with user/password');
-				await this.api.connect( this.getStoreValue('email'), ecovacsApi.getPasswordHash(this.getStoreValue('password')) );
+				// await this.api.connect( this.getStoreValue('email'), ecovacsApi.getPasswordHash(this.getStoreValue('password')) );
+				await this.api.connect( this.getStoreValue('email'), this.getStoreValue('password') );
 			}
 
 			// Variant using the user/password

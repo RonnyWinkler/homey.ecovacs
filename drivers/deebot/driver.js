@@ -1,6 +1,7 @@
 'use strict';
 
 const { Driver }	= require('homey');
+const { randomUUID } = require('node:crypto');
 
 const crypto = require('crypto');
 const tools = require('../../lib/tools');
@@ -140,10 +141,12 @@ class VacuumDriver extends Driver {
 
 			try{
 				this.deviceApi = await ecovacsApi.getApi(this.accountData.deviceId);
-				await this.deviceApi.connect(this.accountData.email, ecovacsApi.getPasswordHash(this.accountData.password));
+				// await this.deviceApi.connect(this.accountData.email, ecovacsApi.getPasswordHash(this.accountData.password));
+				await this.deviceApi.connect(this.accountData.email, this.accountData.password);
 				await session.showView("list_devices");
 			}
 			catch(error){
+				this.log ("onShowView check_account error: " + error);
 				if (!(error.name === 'DeviceVerificationRequired')) {
 					await session.showView("account_error");
 				}
@@ -192,6 +195,7 @@ class VacuumDriver extends Driver {
 	async createDeviceId(){
 		// return await this.homey.cloud.getHomeyId();
 		return ecovacsApi.getDeviceId( await this.homey.cloud.getHomeyId() );
+		// return randomUUID();
 	}
 
 	log() {
