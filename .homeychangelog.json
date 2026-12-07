@@ -70,5 +70,8 @@
   },
   "1.4.0": {
     "en": "Fixed login/device verification after API change."
+  },
+  "1.4.1": {
+    "en": "Added support for DEEBOT T90S PRO OMNI Care Kit."
   }
 }
