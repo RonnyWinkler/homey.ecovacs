@@ -321,6 +321,7 @@ class VacuumDevice extends Device {
 						error => this.error('LiveMapImageV2:', error)
 					);
 				});
+				this.vacbot.on('MapTrace', async (payload) => await this.onMapTrace(payload));
 
 				this.vacbot.on('MapImageData', async (mapImage) =>  { 
 					this.log('MapImageData: ' + JSON.stringify(mapImage)); });
@@ -921,6 +922,11 @@ class VacuumDevice extends Device {
 		if (current?.deviceImage && current.sourceMapId === mapId) {
 			await current.deviceImage.update();
 		}
+	}
+
+	async onMapTrace(payload) {
+		this._mapTrace ??= [];
+		this._mapTrace.push(payload);
 	}
 
 	async onLiveMapImageV2(mapId, mapImage) {

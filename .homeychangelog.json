@@ -73,5 +73,8 @@
   },
   "1.4.1": {
     "en": "Added support for DEEBOT T90S PRO OMNI Care Kit."
+  },
+  "1.4.2": {
+    "en": "Testing support for V1 zone cleaning."
   }
 }
