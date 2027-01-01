@@ -925,6 +925,9 @@ class VacuumDevice extends Device {
 	}
 
 	async onMapTrace(payload) {
+		if (appdebug) {
+			this.log('vacbot.on(MapTrace)', JSON.stringify(payload));
+		}
 		this._mapTrace ??= [];
 		this._mapTrace.push(payload);
 	}
@@ -1030,6 +1033,7 @@ class VacuumDevice extends Device {
 	// INTERNAL EVENTS/FUNCTIONS
 	// =======================================================================================================================================================================================	
 	onCleaningComplete() {
+		this._lastMapTrace = this._mapTrace ?? [];
 		let tz  = this.homey.clock.getTimezone();
 		let cleanTimestamp = new Date();
 		let time = cleanTimestamp.toLocaleString(this.homey.i18n.getLanguage(), 
